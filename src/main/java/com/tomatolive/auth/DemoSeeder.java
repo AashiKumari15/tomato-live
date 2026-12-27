@@ -27,8 +27,9 @@ public class DemoSeeder implements ApplicationRunner {
             try {
                 users.insert(role, role + "@demo.tomato", new BCryptPasswordEncoder().encode(password),
                         12.97, 77.59, role.equals("rider") ? 2 : 0);
-            } catch (DuplicateKeyException ignored) {
-                // already created on an earlier start
+            } catch (DuplicateKeyException alreadyThere) {
+                // created on an earlier start: keep its password in step with DEMO_PASSWORD
+                users.updatePassword(role + "@demo.tomato", new BCryptPasswordEncoder().encode(password));
             }
         }
     }

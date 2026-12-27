@@ -14,6 +14,10 @@ public class UserRepository {
         this.jdbc = jdbc;
     }
 
+    public void updatePassword(String email, String passwordHash) {
+        jdbc.update("UPDATE users SET password_hash = ? WHERE email = ?", passwordHash, email);
+    }
+
     public long insert(String role, String email, String passwordHash, Double lat, Double lng, int capacity) {
         var keys = new GeneratedKeyHolder();
         jdbc.update(connection -> {
