@@ -2,6 +2,8 @@
 
 Order dispatch and live tracking backend. Java 17+, Spring Boot, MySQL 8, Redis.
 
+**Live:** https://tomato-live-production-33fba201.up.railway.app (API docs at [/docs](https://tomato-live-production-33fba201.up.railway.app/docs))
+
 ## Setup
 1. Start MySQL 8 and Redis.
 2. Copy `.env.example` to `.env` and fill it in (environment variables also work and take priority). `JWT_SECRET` needs 32+ characters.
@@ -11,6 +13,8 @@ Order dispatch and live tracking backend. Java 17+, Spring Boot, MySQL 8, Redis.
 
 ## Test logins
 With `DEMO_PASSWORD` set: `customer@demo.tomato`, `restaurant@demo.tomato`, `rider@demo.tomato`, `admin@demo.tomato`.
+
+Password for all four on the live link: Time@157one
 
 ## API
 | Method and path | Who |
@@ -28,13 +32,20 @@ With `DEMO_PASSWORD` set: `customer@demo.tomato`, `restaurant@demo.tomato`, `rid
 | POST /api/eval/actors | only when EVAL_MODE=true |
 
 ## Feature status
-Implemented: M1 to M7, race test (G1), simulator (G2). The app builds and starts locally on MySQL 8. End-to-end verification: pending.
+Implemented: M1 to M7, race test (G1), simulator (G2). 
+
+Checked on the live link (27 Dec): simulator with 30 orders and 20 riders: 30 created, 30 delivered, 0 double assignments.
+
+Not yet verified: the 300-order / 100-rider run, live tracking (SSE), the race test.
+
+Support endpoint: no LLM key is set on the live link, so it replies with a template built from real order data; model tool calling is untested.
+
 Not built: order batching, surge-aware assignment, rate limiting.
 
 ## AI usage log
 - 24 Dec: Claude (AI assistant) wrote the code, tests, simulator and documents for this project.
 - 24 Dec: Claude helped diagnose local setup (MySQL, settings file).
-- 27 Dec: Claude prepared the deployment configuration.
+- 27 Dec: Claude prepared the deployment configuration, guided the GitHub and Railway setup and updated this README.
 
 ## Deployment (Railway)
 Services: this repo (built from the Dockerfile), MySQL, Redis. App variables:
